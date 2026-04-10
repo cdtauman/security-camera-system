@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVR Simulator - CCTV Dashboard</title>
+    <style>
+        /* ============================================================
+           NVR Simulator - Wrapper Styles
+           These styles control ONLY the wrapper chrome.
+           The original NVR pages render pixel-perfect inside iframes.
+           ============================================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #222;
+            font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+        }
+
+        /* --- Full-screen iframe for page content --- */
+        #page-frame {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            z-index: 1;
+        }
+
+        /* --- Access Denied Modal Overlay --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.visible {
+            display: flex;
+        }
+        .modal-box {
+            background: #2a2a2a;
+            border: 2px solid #d90000;
+            border-radius: 8px;
+            padding: 40px 50px;
+            text-align: center;
+            color: #ddd;
+            box-shadow: 0 0 40px rgba(217, 0, 0, 0.3);
+            max-width: 480px;
+            animation: modal-in 0.3s ease-out;
+        }
+        @keyframes modal-in {
+            from { transform: scale(0.85); opacity: 0; }
+            to   { transform: scale(1);    opacity: 1; }
+        }
+        .modal-box .icon {
+            font-size: 52px;
+            margin-bottom: 16px;
+            color: #d90000;
+        }
+        .modal-box h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .modal-box p {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .modal-box button {
+            background: #d90000;
+            color: #fff;
+            border: none;
+            padding: 10px 36px;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .modal-box button:hover {
+            background: #ff1a1a;
+        }
+
+        /* --- Loading spinner shown while iframe loads --- */
+        #loader {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        #loader.visible { display: block; }
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid #444;
+            border-top-color: #d90000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Full-screen iframe: each NVR page is loaded here -->
+    <iframe id="page-frame" src="about:blank"></iframe>
+
+    <!-- Loader -->
+    <div id="loader"><div class="spinner"></div></div>
+
+    <!-- Access Denied modal for Config page -->
+    <div class="modal-overlay" id="access-denied-modal">
+        <div class="modal-box">
+            <div class="icon">&#128274;</div>
+            <h2>Access Denied</h2>
+            <p>Administrator permissions are required to access<br>the <strong>Configuration</strong> section of this system.</p>
+            <button id="modal-close-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         app.js — The Logic Engine
+         Pure "Logic Injection": no UI rewriting, only event wiring.
+         ============================================================ -->
+    <script src="app.js"></script>
+</body>
+</html>
