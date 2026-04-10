@@ -16,13 +16,13 @@
     const CONFIG = {
         USERS: {
             'admin': {
-                password: 'cdt cdt',
+                password: 'admin',
                 role: 'admin',
                 name: 'מנהל מערכת',
                 permissions: ['live', 'record', 'backup', 'config', 'password']
             },
             'Temporary_user': {
-                password: '4625@4625@4625',
+                password: 'admin',
                 role: 'user',
                 name: 'משתמש זמני',
                 permissions: ['live', 'record', 'backup']
